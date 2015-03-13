@@ -1,0 +1,42 @@
+
+
+== Array functions ==
+=== ZCR_Array_Reduce ===
+**Syntax**
+{{{
+ [
+  _arrayInput,
+  _codeToCall,
+  _defaultValue
+ ] call ZCR_Array_Reduce
+}}}
+
+**Parameters**
+|= Array Index |= Internal Variable Name |=Data Type |=Description |
+|0|_arrayInput| ARRAY |The array you are reducing.|
+|1|_codeToCall| CODE | The code that you want to use to reduce the array. Must accept 2 parameters.|
+|2|_defaultValue| ANY | The value to return if nothing comes back|
+
+**Example**
+{{{
+myCode = {
+  private["_sumBefore","_currValue"];
+  _sumBefore = _this select 0;
+  _currValue = _this select 1;
+
+  //Return as an example
+  _sumBefore + _currValue
+};
+
+// Create an array of integers for the example. 
+_myArray = [1,2,3,4,5]; 
+
+_test = [
+ _myArray,
+ myCode,
+ "WONT GET CALLED!"
+] call ZCR_Array_Reduce;
+
+diag_log(_test); // 15
+diag_log(typeName _test); // SCALAR
+}}}
